@@ -1,0 +1,8 @@
+{
+  "name": "Play Bae Cafe — Board • Art • Eat",
+  "description": "Play Bae Cafe in Besant Nagar & Thoraipakkam, Chennai: 250+ board games, hands-on ceramic painting, and an all-day handcrafted kitchen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+:root {
+  --beige: #f5e3cd;
+  --red: #f91814;
+  --white: #ffffff;
+  --black: #1b1b1b;
+  --mustard: #ffd750;
+  --mustard-dark: #f4a804;
+  --maroon: #4c0016;
+  --lime: #60a905;
+  --tan: #d9822b;
+
+  --font-modak: "Modak", cursive;
+  --font-mouse-memoirs: "Mouse Memoirs", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--beige);
+    color: var(--black);
+  }
+
+  body {
+    background: var(--beige);
+    color: var(--black);
+    font-family: var(--font-mouse-memoirs);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-modak {
+  font-family: var(--font-modak);
+  font-weight: 400;
+}
+
+.font-mouse-memoirs {
+  font-family: var(--font-mouse-memoirs);
+  font-weight: 400;
+}
+
+.font-sans-clean {
+  font-family: var(--font-body);
+}
+
+.bg-beige {
+  background-color: var(--beige);
+}
+.bg-red {
+  background-color: var(--red);
+}
+.bg-mustard {
+  background-color: var(--mustard);
+}
+.bg-mustard-dark {
+  background-color: var(--mustard-dark);
+}
+.bg-maroon {
+  background-color: var(--maroon);
+}
+.bg-black-ink {
+  background-color: var(--black);
+}
+
+.text-beige {
+  color: var(--beige);
+}
+.text-red {
+  color: var(--red);
+}
+.text-mustard {
+  color: var(--mustard);
+}
+.text-mustard-dark {
+  color: var(--mustard-dark);
+}
+.text-black-ink {
+  color: var(--black);
+}
+.text-maroon {
+  color: var(--maroon);
+}
+
+/* Signature cravburgers.shop layout & type scale */
+.self-pad {
+  padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.heading600 {
+  font-family: var(--font-modak);
+  font-size: clamp(4.75rem, 23.5vw, 24rem);
+  line-height: 0.72;
+}
+
+.heading300 {
+  font-family: var(--font-mouse-memoirs);
+  font-size: clamp(3.25rem, 11vw, 11.5rem);
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.heading180 {
+  font-family: var(--font-mouse-memoirs);
+  font-size: clamp(2.35rem, 6.8vw, 6.75rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.text96 {
+  font-size: clamp(2rem, 3.8vw, 4rem);
+  line-height: 1;
+}
+
+.text60 {
+  font-size: clamp(1.35rem, 2.6vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.text40 {
+  font-size: clamp(1.05rem, 1.5vw, 1.65rem);
+  line-height: 1.25;
+}
+
+/* Signature paint-order white & mustard strokes */
+.text-stroke {
+  -webkit-text-stroke: clamp(8px, 1.9vw, 28px) var(--white);
+  paint-order: stroke fill;
+}
+
+.text-stroke-180 {
+  -webkit-text-stroke: clamp(5px, 0.95vw, 14px) var(--white);
+  paint-order: stroke fill;
+}
+
+.text-stroke-180-mustard {
+  -webkit-text-stroke: clamp(5px, 0.95vw, 14px) rgba(244, 168, 4, 0.38);
+  paint-order: stroke fill;
+}
+
+.text-stroke-small {
+  -webkit-text-stroke: clamp(3px, 0.35vw, 5px) var(--white);
+  paint-order: stroke fill;
+}
+
+/* Peelable Vinyl Sticker CSS (cravburgers.shop) */
+.sticker-wrapper {
+  --sticker-rotate: -10deg;
+  --sticker-p: 18%;
+  --sticker-start: calc(-1 * var(--sticker-p));
+  --sticker-end: calc(100% + var(--sticker-p));
+  --peel-amount: 0.14;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticker-wrapper:hover {
+  --peel-amount: 0.38;
+  transform: rotate(3deg) scale(1.04);
+}
+
+.sticker-container {
+  --sticker-peel-y: calc(var(--sticker-start) + var(--peel-amount) * (var(--sticker-end) - var(--sticker-start)));
+  position: relative;
+  user-select: none;
+  transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-main {
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-peel-y),
+    var(--sticker-end) var(--sticker-peel-y),
+    var(--sticker-end) var(--sticker-end),
+    var(--sticker-start) var(--sticker-end)
+  );
+  filter: drop-shadow(0 12px 22px rgba(27, 27, 27, 0.22));
+  transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-flap {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    var(--sticker-start) var(--sticker-start),
+    var(--sticker-end) var(--sticker-start),
+    var(--sticker-end) var(--sticker-peel-y),
+    var(--sticker-start) var(--sticker-peel-y)
+  );
+  top: calc(-100% + 2 * var(--sticker-peel-y) - 1px);
+  transform: scaleY(-1);
+  opacity: 0.85;
+  filter: brightness(0.95) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+  transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1), top 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Checkered ribbon bounce curve */
+.checker-ribbon {
+  transition: transform 0.44s cubic-bezier(0.4, 1.6, 0.7, 0.95);
+}
+
+/* Floating gentle idle */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  .checker-ribbon,
+  .sticker-main,
+  .sticker-flap {
+    transition: none !important;
+  }
+}
